@@ -1,331 +1,95 @@
 
-/* =====================================================
-   ☢️ THEROND - APOCALYPSE ULTIMATE EDITION
-   ===================================================== */
+/* =========================================
+   THEROND - APOCALYPSE ULTIMATE EDITION
+   ========================================= */
 
-#THEROND {
-    position: relative !important;
-    isolation: isolate;
-    overflow: hidden !important;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 110%,
-            #ffcc00 0%,
-            #ff4500 15%,
-            #850000 40%,
-            #250000 70%,
-            #050505 100%
-        ) !important;
-
-    color: white !important;
-    border: 2px solid #ff4500 !important;
-    border-radius: 20px !important;
-
-    padding: 30px !important;
-    margin: 25px !important;
-
-    box-shadow:
-        0 0 15px red,
-        0 0 35px orangered,
-        0 0 70px rgba(255, 0, 0, .7),
-        inset 0 0 30px rgba(255, 100, 0, .3);
-
-    animation: apocalypseGlow 3s infinite alternate;
-}
-
-/* =====================================================
-   ☢️ CHAMPIGNON ATOMIQUE
-   ===================================================== */
-
-#THEROND::before {
-    content: "☢️";
-    position: absolute;
-
-    top: 5px;
-    right: 12px;
-
-    font-size: 85px;
-    z-index: 3;
-    pointer-events: none;
-
-    opacity: .8;
-
-    filter: drop-shadow(0 0 15px orange);
-
-    animation: mushroom 4s ease-in-out infinite;
-}
-
-/* =====================================================
-   🌋 ONDES DE CHOC
-   ===================================================== */
-
-#THEROND {
-    background-clip: padding-box;
-}
-
-#THEROND img {
-    display: block;
-    position: relative;
-    z-index: 2;
-
-    border: 3px solid orange !important;
-    border-radius: 50% !important;
-
-    box-shadow:
-        0 0 15px orange,
-        0 0 35px red,
-        0 0 60px yellow;
-
-    animation:
-        imageRotation 5s linear infinite,
-        imageGlow 2s ease-in-out infinite alternate;
-
-    transition: filter .4s;
-}
-
-/* =====================================================
-   🌀 ROTATION DE L'IMAGE
-   ===================================================== */
-
-@keyframes imageRotation {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes imageGlow {
-    from {
-        filter: brightness(1) saturate(1.2);
-        box-shadow: 0 0 15px orange, 0 0 30px red;
-    }
-
-    to {
-        filter: brightness(1.6) saturate(2);
-        box-shadow:
-            0 0 25px yellow,
-            0 0 55px orange,
-            0 0 85px red;
-    }
-}
-
-/* =====================================================
-   ☢️ ANIMATION DU CHAMPIGNON
-   ===================================================== */
-
-@keyframes mushroom {
-    0%, 100% {
-        transform: scale(.8) rotate(-8deg);
-        opacity: .5;
-    }
-
-    50% {
-        transform: scale(1.4) rotate(8deg);
-        opacity: 1;
-    }
-}
-
-/* =====================================================
-   💥 FLASH BLANC NUCLÉAIRE
-   ===================================================== */
-
-#THEROND:hover {
-    animation: nuclearFlash .7s ease-in-out infinite;
-}
-
-@keyframes nuclearFlash {
-    0%, 100% {
-        filter: brightness(1);
-    }
-
-    40% {
-        filter: brightness(2.5);
-    }
-
-    45% {
-        filter: brightness(1.2);
-    }
-
-    50% {
-        filter: brightness(2);
-    }
-}
-
-/* =====================================================
-   🌊 ONDES DE CHOC AUTOUR DE L'IMAGE
-   ===================================================== */
-
-#THEROND img:hover {
-    animation:
-        imageRotation 1.5s linear infinite,
-        imageGlow .5s ease-in-out infinite alternate;
-}
-
-/* =====================================================
-   🔥 SECOUSSES APOCALYPTIQUES
-   ===================================================== */
-
-#THEROND:hover {
-    translate: 0 0;
-    animation:
-        apocalypseGlow 1s infinite alternate,
-        earthquake .12s infinite;
-}
-
-@keyframes earthquake {
-    0% { translate: 0 0; }
-    25% { translate: 3px -2px; }
-    50% { translate: -3px 2px; }
-    75% { translate: 2px 3px; }
-    100% { translate: 0 0; }
-}
-
-/* =====================================================
-   🌑 CENDRES QUI TOMBENT
-   ===================================================== */
-
-#THEROND {
-    background-image:
-        radial-gradient(2px 2px at 10% 20%, #ddd 50%, transparent),
-        radial-gradient(3px 3px at 80% 30%, #888 50%, transparent),
-        radial-gradient(2px 2px at 40% 70%, #aaa 50%, transparent),
-        radial-gradient(2px 2px at 65% 90%, #777 50%, transparent),
-        radial-gradient(
-            ellipse at 50% 110%,
-            #ffcc00 0%,
-            #ff4500 15%,
-            #850000 40%,
-            #250000 70%,
-            #050505 100%
-        ) !important;
-
-    background-size:
-        180px 180px,
-        230px 230px,
-        150px 150px,
-        200px 200px,
-        100% 100%;
-
-    animation:
-        ashFall 8s linear infinite,
-        apocalypseGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes ashFall {
-    from {
-        background-position:
-            0 0,
-            0 0,
-            0 0,
-            0 0,
-            center;
-    }
-
-    to {
-        background-position:
-            0 180px,
-            0 230px,
-            0 150px,
-            0 200px,
-            center;
-    }
-}
-
-/* =====================================================
-   🌋 HALO APOCALYPTIQUE
-   ===================================================== */
-
-@keyframes apocalypseGlow {
-    from {
-        box-shadow:
-            0 0 10px red,
-            0 0 25px orangered,
-            inset 0 0 15px red;
-    }
-
-    to {
-        box-shadow:
-            0 0 25px yellow,
-            0 0 55px red,
-            0 0 100px orangered,
-            inset 0 0 40px orange;
-    }
-}
-
-/* =====================================================
-   ✨ TEXTES
-   ===================================================== */
-
-#THEROND h1,
-#THEROND h2,
-#THEROND h3,
-#THEROND p,
-#THEROND a,
-#THEROND span {
-    color: white !important;
-
-    text-shadow:
-        0 0 5px red,
-        0 0 12px orange;
-}
-
-/* =====================================================
-   🚫 SUPPRESSION DES AVIONS
-   ===================================================== */
-
-#THEROND::after {
-    content: none !important;
-    display: none !important;
-}
-
-/* =====================================================
-   ACCESSIBILITÉ
-   ===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-    #THEROND,
-    #THEROND::before,
-    #THEROND::after,
-    #THEROND img {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-/* EXPLOSION AU SURVOL */
+/* CADRE PRINCIPAL */
 #THEROND {
     position: relative;
     isolation: isolate;
     overflow: visible;
+    background: linear-gradient(
+        135deg,
+        #180000,
+        #650000,
+        #ff3000,
+        #1a0000
+    );
+    border: 3px solid #ff3c00 !important;
+    color: white;
+    box-shadow:
+        0 0 15px #ff2200,
+        0 0 35px #ff4500,
+        inset 0 0 20px #ff2200;
+    animation: apocalypseGlow 2s infinite alternate;
 }
 
-#THEROND::after {
+/* SYMBOLE RADIOACTIF */
+#THEROND::before {
+    content: "☢️";
+    position: absolute;
+    top: -25px;
+    right: -20px;
+    font-size: 45px;
+    z-index: 5;
+    animation: radiationSpin 4s linear infinite;
+    pointer-events: none;
+}
+
+/* IMAGE : IMMOBILE AU REPOS */
+#THEROND img {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+    transform: rotate(0deg);
+    animation: none;
+    transition: filter 0.3s ease;
+}
+
+/* ROTATION UNIQUEMENT AU SURVOL DE LA PHOTO */
+#THEROND a {
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+#THEROND a:hover img {
+    animation:
+        imageRotation 1.5s linear infinite,
+        imageGlow 0.5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   EXPLOSION APRES 5 SECONDES DE SURVOL
+   ========================================= */
+
+#THEROND a::after {
     content: "";
     position: absolute;
     z-index: 10;
     top: 50%;
     left: 50%;
-    width: 20px;
-    height: 20px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     pointer-events: none;
     opacity: 0;
     transform: translate(-50%, -50%) scale(0);
     background:
-        radial-gradient(circle,
+        radial-gradient(
+            circle,
             white 0%,
-            #fff7a0 12%,
-            #ffb000 30%,
-            #ff4500 52%,
-            rgba(120, 0, 0, 0) 72%);
+            #fffbd0 8%,
+            #ffff00 18%,
+            #ff9900 32%,
+            #ff3000 48%,
+            transparent 72%
+        );
 }
 
-#THEROND:hover::after {
-    animation: nuclearExplosion 1.2s ease-out;
+/* L'explosion démarre après 5 secondes */
+#THEROND a:hover::after {
+    animation: nuclearExplosion 1.5s ease-out 5s both;
 }
 
 @keyframes nuclearExplosion {
@@ -335,21 +99,137 @@
         box-shadow: 0 0 0 white;
     }
 
-    15% {
+    10% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(8);
-        box-shadow: 0 0 80px 40px white;
+        transform: translate(-50%, -50%) scale(2);
+        box-shadow: 0 0 30px 20px white;
     }
 
-    45% {
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(14);
-        box-shadow: 0 0 100px 60px #ff4500;
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(4);
+        box-shadow:
+            0 0 60px 35px #ffff00,
+            0 0 100px 60px #ff4500;
+    }
+
+    60% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(6);
+        box-shadow:
+            0 0 80px 50px #ff4500,
+            0 0 130px 80px #8b0000;
     }
 
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(20);
-        box-shadow: 0 0 150px 80px transparent;
+        transform: translate(-50%, -50%) scale(8);
+        box-shadow: 0 0 150px 100px transparent;
+    }
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+/* Rotation de l'image */
+@keyframes imageRotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Lumière de l'image */
+@keyframes imageGlow {
+    from {
+        filter: brightness(1) drop-shadow(0 0 5px orange);
+    }
+    to {
+        filter: brightness(1.8) drop-shadow(0 0 25px red);
+    }
+}
+
+/* Rotation du symbole radioactif */
+@keyframes radiationSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Lueur du cadre */
+@keyframes apocalypseGlow {
+    from {
+        box-shadow:
+            0 0 10px red,
+            0 0 20px #ff4500,
+            inset 0 0 10px red;
+    }
+    to {
+        box-shadow:
+            0 0 30px #ff0000,
+            0 0 60px #ff4500,
+            inset 0 0 30px orange;
+    }
+}
+
+/* Secousse du cadre au survol */
+#THEROND:hover {
+    animation:
+        apocalypseGlow 0.5s infinite alternate,
+        earthquake 0.15s infinite;
+}
+
+@keyframes earthquake {
+    0%   { translate: 0 0; }
+    25%  { translate: 2px -2px; }
+    50%  { translate: -2px 2px; }
+    75%  { translate: 2px 1px; }
+    100% { translate: 0 0; }
+}
+
+/* CENDRES EN ARRIERE-PLAN */
+#THEROND {
+    background-image:
+        radial-gradient(circle, #ffae00 1px, transparent 2px),
+        radial-gradient(circle, #ff4500 2px, transparent 3px),
+        linear-gradient(135deg, #180000, #650000, #1a0000);
+    background-size:
+        35px 35px,
+        55px 55px,
+        100% 100%;
+    animation: apocalypseGlow 2s infinite alternate, ashFall 8s linear infinite;
+}
+
+@keyframes ashFall {
+    from {
+        background-position: 0 0, 20px 0, 0 0;
+    }
+    to {
+        background-position: 0 300px, 20px 400px, 0 0;
+    }
+}
+
+/* TEXTE */
+#THEROND p {
+    color: white;
+    font-weight: bold;
+    text-shadow:
+        0 0 5px red,
+        0 0 10px orange;
+}
+
+/* ACCESSIBILITE */
+@media (prefers-reduced-motion: reduce) {
+    #THEROND,
+    #THEROND::before,
+    #THEROND img,
+    #THEROND a::after {
+        animation: none !important;
     }
 }
