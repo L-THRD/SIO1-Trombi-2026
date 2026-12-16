@@ -252,3 +252,18 @@
 #DAOUD {
     border: 4px solid #16a34a;
 }
+
+/* Cadre de AKKAFA Ibrahim */
+#AKKAFA {
+    border: 4px solid #525;
+    border-radius: 15px;
+    background-color: #5252;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 5px 15px #5255;
+}
+
+#AKKAFA img {
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
