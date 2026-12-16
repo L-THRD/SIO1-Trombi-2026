@@ -1,3 +1,191 @@
+/* Variables animables (pour que le navigateur puisse les faire tourner) */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+@property --hue {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: true;
+}
+@property --glow {
+    syntax: "<length>";
+    initial-value: 12px;
+    inherits: false;
+}
+
+#OUCHIKH {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    border: 6px solid transparent;
+    border-radius: 28px;
+
+    /* Fond cosmique qui se déplace + bordure néon qui tourne */
+    background:
+        linear-gradient(135deg, #07001a, #1b0646, #002a47, #3a0a4f, #07001a) padding-box,
+        conic-gradient(
+            from var(--angle),
+            hsl(var(--hue) 100% 55%),
+            hsl(calc(var(--hue) + 70) 100% 55%),
+            hsl(calc(var(--hue) + 140) 100% 55%),
+            hsl(calc(var(--hue) + 210) 100% 55%),
+            hsl(calc(var(--hue) + 280) 100% 55%),
+            hsl(var(--hue) 100% 55%)
+        ) border-box;
+    background-size: 400% 400%, auto;
+
+    /* Lueur qui change de couleur et qui bat comme un cœur */
+    box-shadow:
+        0 0 var(--glow) hsl(var(--hue) 100% 55%),
+        0 0 calc(var(--glow) * 2.5) hsl(var(--hue) 100% 55% / 0.5),
+        inset 0 0 25px hsl(var(--hue) 100% 55% / 0.3);
+
+    /* Le nom brille aussi */
+    text-shadow: 0 0 10px hsl(var(--hue) 100% 60%);
+
+    animation:
+        ok-spin 2.5s linear infinite,
+        ok-hue 6s linear infinite,
+        ok-glow 1.8s ease-in-out infinite,
+        ok-float 5s ease-in-out infinite,
+        ok-wobble 3s ease-in-out infinite alternate,
+        ok-heart 2.4s ease-in-out infinite,
+        ok-bg 8s ease-in-out infinite alternate;
+
+    transition: transform 0.3s ease;
+}
+
+/* Au survol : tout s'emballe */
+#OUCHIKH:hover {
+    transform: scale(1.12);
+    animation:
+        ok-spin 0.8s linear infinite,
+        ok-hue 2s linear infinite,
+        ok-glow 0.6s ease-in-out infinite,
+        ok-float 1.5s ease-in-out infinite,
+        ok-wobble 0.8s ease-in-out infinite alternate,
+        ok-heart 1s ease-in-out infinite,
+        ok-bg 3s ease-in-out infinite alternate;
+}
+
+/* Étoiles qui défilent + lignes d'écran qui descendent */
+#OUCHIKH::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(3px 3px at 90px 70px, #ffffff, transparent),
+        radial-gradient(2px 2px at 60px 110px, #ffffcc, transparent),
+        linear-gradient(rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 5px);
+    background-size: 120px 120px, 150px 150px, 100px 100px, 100% 5px;
+    animation:
+        ok-stars 5s linear infinite,
+        ok-twinkle 1s ease-in-out infinite alternate;
+}
+
+/* Reflet lumineux qui balaie la fiche */
+#OUCHIKH::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 45%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+    transform: skewX(-20deg);
+    animation: ok-shine 2.8s ease-in-out infinite;
+}
+
+/* ---------- Les animations ---------- */
+
+/* La bordure fait le tour */
+@keyframes ok-spin {
+    to { --angle: 360deg; }
+}
+
+/* Toutes les couleurs défilent (arc-en-ciel) */
+@keyframes ok-hue {
+    to { --hue: 360; }
+}
+
+/* La lueur grossit et rétrécit */
+@keyframes ok-glow {
+    0%, 100% { --glow: 12px; }
+    50%      { --glow: 40px; }
+}
+
+/* Le cadre flotte, puis tremble d'un coup */
+@keyframes ok-float {
+    0%, 100% { translate: 0 0; }
+    40%      { translate: 0 -14px; }
+    80%      { translate: 0 0; }
+    82%      { translate: -6px 2px; }
+    84%      { translate: 7px -3px; }
+    86%      { translate: -5px -2px; }
+    88%      { translate: 6px 3px; }
+    90%      { translate: 0 0; }
+}
+
+/* Il se balance de gauche à droite */
+@keyframes ok-wobble {
+    from { rotate: -2.5deg; }
+    to   { rotate: 2.5deg; }
+}
+
+/* Battement de cœur */
+@keyframes ok-heart {
+    0%   { scale: 1; }
+    8%   { scale: 1.06; }
+    16%  { scale: 1; }
+    24%  { scale: 1.06; }
+    32%, 100% { scale: 1; }
+}
+
+/* Le fond se déplace */
+@keyframes ok-bg {
+    from { background-position: 0% 50%, 0 0; }
+    to   { background-position: 100% 50%, 0 0; }
+}
+
+/* Étoiles et lignes qui défilent sans fin */
+@keyframes ok-stars {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 120px 120px, -150px 150px, 100px -100px, 0 5px; }
+}
+
+@keyframes ok-twinkle {
+    from { opacity: 0.25; }
+    to   { opacity: 1; }
+}
+
+/* Le reflet traverse la fiche */
+@keyframes ok-shine {
+    0%, 45% { left: -80%; }
+    100%    { left: 140%; }
+}
+
+/* Pour les personnes sensibles aux animations */
+@media (prefers-reduced-motion: reduce) {
+    #OUCHIKH,
+    #OUCHIKH:hover,
+    #OUCHIKH::before,
+    #OUCHIKH::after {
+        animation: none;
+        transition: none;
+    }
+}
 /* ===== CHALIN Selina ===== */
 
 /* Cadre : bande noire à points blancs, fond gris, bord estompé */
