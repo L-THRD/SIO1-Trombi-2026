@@ -521,6 +521,102 @@ li:has(img[src*="LOPS/photo-Tony.jpg"]):hover img {
     transform: rotate(-3deg) scale(1.08);
 }
   
+
+
+/* ===== Cadre de GULEL Ahmet : mode roi ===== */
+#GULEL {
+    position: relative;
+    border: 8px solid gold;
+    border-radius: 20px;
+    /* velours rouge royal */
+    background: radial-gradient(circle at top, #c1121f, #4a0410);
+    animation: gulel-brille 2.5s ease-in-out infinite;
+}
+
+/* La couronne, posee de travers sur le cadre (emoji couronne) */
+#GULEL::before {
+    content: "\1F451";
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    left: 50%;
+    margin-left: -40px;
+    width: 80px;
+    text-align: center;
+    font-size: 64px;
+    line-height: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+    animation: gulel-couronne 2.5s ease-in-out infinite;
+}
+
+/* Les rayons dores qui tournent derriere la couronne */
+#GULEL::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -78px;
+    left: 50%;
+    margin-left: -65px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(gold 0 15deg, transparent 15deg 30deg);
+    -webkit-mask-image: radial-gradient(circle, black 25%, transparent 70%);
+    mask-image: radial-gradient(circle, black 25%, transparent 70%);
+    pointer-events: none;
+    animation: gulel-tourne 12s linear infinite;
+}
+
+/* La photo en portrait royal */
+#GULEL img {
+    border: 4px solid gold;
+    border-radius: 110px 110px 12px 12px;
+    transition: transform 0.5s;
+}
+
+#GULEL p {
+    margin-top: 12px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* Souris dessus : la couronne saute en l'air et fait un salto */
+#GULEL:hover::before {
+    animation: gulel-salto 1s ease-in-out infinite;
+}
+
+#GULEL:hover::after {
+    animation-duration: 3s;
+}
+
+#GULEL:hover img {
+    transform: scale(1.05);
+}
+
+@keyframes gulel-brille {
+    0%, 100% { box-shadow: 0 0 8px gold; }
+    50%      { box-shadow: 0 0 30px gold; }
+}
+
+@keyframes gulel-couronne {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(10deg) translateY(-5px); }
+}
+
+@keyframes gulel-salto {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-45px) rotate(180deg); }
+    99%      { transform: translateY(0) rotate(360deg); }
+}
+
+@keyframes gulel-tourne {
+    to { transform: rotate(360deg); }
+}
+
 #DAOUD {
     background: linear-gradient(135deg, #05051f, #461780, #003344);
     border: 4px solid #00ff88;
